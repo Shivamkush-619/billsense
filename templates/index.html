@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BillSense — Smart Expense Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>💸 BillSense</h1>
+    <p class="tagline">Smart invoice &amp; expense analyzer for small business owners</p>
+  </header>
+
+  <main>
+    <!-- Upload card -->
+    <section class="card" id="upload-card">
+      <h2>1. Upload your expenses</h2>
+      <p class="hint">CSV with columns: <code>date, description, amount</code> —
+         try the bundled <code>data/sample_expenses.csv</code>.</p>
+      <form id="upload-form">
+        <input type="file" id="file-input" accept=".csv" required />
+        <button type="submit" id="upload-btn">Analyze</button>
+      </form>
+      <p id="upload-status" class="status"></p>
+    </section>
+
+    <!-- Alerts -->
+    <section class="alerts hidden" id="alerts-section">
+      <h2>⚠️ Overspend alerts</h2>
+      <ul id="alerts-list"></ul>
+    </section>
+
+    <!-- KPI row -->
+    <section class="kpi-row hidden" id="kpi-row">
+      <div class="kpi"><span id="kpi-total"></span><label>Total spend</label></div>
+      <div class="kpi"><span id="kpi-count"></span><label>Transactions</label></div>
+      <div class="kpi"><span id="kpi-cats"></span><label>Categories</label></div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts hidden" id="charts-row">
+      <div class="chart-card"><h3>Monthly spend trend</h3>
+        <canvas id="trend-chart"></canvas></div>
+      <div class="chart-card"><h3>Spend by category</h3>
+        <canvas id="category-chart"></canvas></div>
+    </section>
+
+    <!-- Top vendors + report -->
+    <section class="bottom-row hidden" id="bottom-row">
+      <div class="card">
+        <h3>Top vendors</h3>
+        <table id="vendor-table">
+          <thead><tr><th>Vendor</th><th>Amount</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Monthly report</h3>
+        <button id="report-btn">Generate report</button>
+        <pre id="report-output" class="hidden"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with Flask · pandas · scikit-learn · Chart.js — an AI-DS student project</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
